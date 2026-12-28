@@ -2,8 +2,12 @@
 
 import { useTranslations } from "next-intl";
 import { Monitor, Moon, Sun } from "lucide-react";
-import { parseTheme, themeModes, useTheme } from "@/context/theme.context";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import {
+  parseTheme,
+  themeModes,
+  useTheme,
+} from "@/shared/providers/theme.context";
+import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
 
 const icons = { light: Sun, system: Monitor, dark: Moon } as const;
 
