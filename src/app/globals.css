@@ -93,6 +93,12 @@
     var(--color-white) 50%,
     transparent
   ); /* card panel over an image */
+
+  --bg-dim-faint: color-mix(
+    in srgb,
+    var(--color-dim) 20%,
+    transparent
+  ); /*input background*/
   --bg-photo-scrim: color-mix(
     in srgb,
     var(--color-white) 84%,
@@ -235,6 +241,7 @@
   --shadow-soft-sm: 0 2px 5px rgb(0 0 0 / 10%);
   --shadow-soft: 0 4px 10px rgb(0 0 0 / 10%);
   --shadow-soft-lg: 0 4px 18px rgb(0 0 0 / 10%);
+  --radius: 18px;
 }
 
 .dark {
@@ -523,13 +530,14 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-bg-dim-faint: var(--bg-dim-faint);
   --font-baloo: var(--font-baloo-thambi);
   --font-english: var(--font-baloo-thambi);
   --font-arabic: var(--font-tajawal);
   --font-rubik: var(--font-rubik-face);
-  --font-inter: var(--font-inter);
+  --font-inter: var(--font-inter-face);
   --radius-sm: 8px;
-  --radius-md: 18px;
+  --radius-md: var(--radius);
   --radius-lg: 16px;
   --radius-xl: 20px;
   --radius-pill: 100px; /* buttons are full capsules */
