@@ -70,3 +70,37 @@
 - Run the available lint and validation scripts.
 - Fix issues introduced by the implementation.
 - Provide a concise summary of the changes made.
+
+## 9. Styling Guidelines
+
+- Use Tailwind CSS for styling.
+- Prefer existing design tokens and semantic color variables.
+- Avoid creating unnecessary CSS files.
+- Do not hardcode colors when project tokens are available.
+- Ensure responsive design across supported screen sizes.
+- Maintain consistency with the existing UI.
+
+## 10. State Management
+
+- Follow the existing state management strategy.
+- Use React Query for server state when applicable.
+- Use React state for local UI state.
+- Avoid duplicating server state in local state.
+- Keep state as close as possible to where it is used.
+
+## 11. API & Data Fetching
+
+- Follow the existing API service architecture.
+- Reuse existing API utilities.
+- Do not hardcode API URLs.
+- Keep server-only logic on the server.
+- Handle loading, success, and error states.
+- Validate API responses using appropriate types.
+
+## 12. Git Guidelines
+
+- Follow the existing branch naming conventions.
+- Use conventional commit messages.
+- Do not commit unrelated changes.
+- Do not modify Git history without explicit permission.
+- Do not push changes unless explicitly requested.
