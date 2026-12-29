@@ -5,6 +5,7 @@ import { NavbarActions } from "./navbar/navbar-actions";
 import { NavbarLinks } from "./navbar/navbar-links";
 import { NavbarLogo } from "./navbar/navbar-logo";
 import { NavbarMobileDrawer } from "./navbar/navbar-mobile-drawer";
+import { NavbarPreferences } from "./navbar/navbar-preferences";
 
 interface NavbarProps {
   isAuthenticated?: boolean;
@@ -23,11 +24,15 @@ export default function Navbar({ isAuthenticated = false }: NavbarProps) {
 
         <NavbarLinks variant="desktop" />
 
-        <div className="hidden md:flex md:items-center">
-          <NavbarActions isAuthenticated={isAuthenticated} layout="row" />
-        </div>
+        <div className="flex items-center gap-3">
+          <NavbarPreferences />
 
-        <NavbarMobileDrawer isAuthenticated={isAuthenticated} />
+          <div className="hidden md:flex md:items-center">
+            <NavbarActions isAuthenticated={isAuthenticated} layout="row" />
+          </div>
+
+          <NavbarMobileDrawer isAuthenticated={isAuthenticated} />
+        </div>
       </nav>
     </header>
   );
