@@ -11,5 +11,20 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "hero": {
+    "title": "Your body can <highlight>stand almost</highlight> anything",
+    "lead-paragraph": "It's your mind that needs convincing. Push past your limits, stay committed, and watch as your body transform into powerhouse of strength and resilience. Start your journey today & truly capable of!",
+    "stats": {
+      "active-members": "Active Members",
+      "certified-trainers": "Certified Trainers",
+      "years-of-experience": "Years Of Experience"
+    },
+    "marquee": {
+      "online-trainers": "Outdoor & online trainers",
+      "personal-training": "Personal training",
+      "live-classes": "Live classes",
+      "personal-trainers": "Personal trainers"
+    }
   }
 }

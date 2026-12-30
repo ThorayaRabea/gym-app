@@ -11,7 +11,7 @@ const buttonVariants = cva(
     outline-none select-none
     focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50
     active:not-aria-[haspopup]:translate-y-px
-    hover:cursor-pointer disabled:cursor-not-allowed disabled:bg-bg-secondary disabled:text-text-muted
+    hover:cursor-pointer disabled:cursor-not-allowed disabled:bg-bg-secondary disabled:dark:bg-bg-default disabled:text-text-muted
     aria-invalid:border-destructive aria-invalid:ring-3
     aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50
     dark:aria-invalid:ring-destructive/40
@@ -26,7 +26,7 @@ const buttonVariants = cva(
         outline:
           "border-border border-border-primary text-text-primary bg-transparent hover:bg-bg-primary/20 aria-expanded:bg-transparent aria-expanded:text-text-primary",
         secondary:
-          "bg-bg-secondary text-text-secondary hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-bg-secondary aria-expanded:text-text-secondary",
+          "bg-bg-secondary border-border-plain text-text-secondary hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-bg-secondary aria-expanded:text-text-secondary",
         ghost:
           "bg-bg-plain hover:bg-bg-muted hover:text-text-plain aria-expanded:bg-bg-muted aria-expanded:text-text-plain dark:hover:bg-bg-muted/50",
         destructive:

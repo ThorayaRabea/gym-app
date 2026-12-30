@@ -11,5 +11,19 @@
     "light": "فاتح",
     "dark": "داكن",
     "system": "النظام"
+  },
+  "hero": {
+    "title": "جسمك قادر على تحمل أي شيء تقريبًا",
+    "stats": {
+      "active-members": "أعضاء نشطون",
+      "certified-trainers": "مدربون معتمدون",
+      "years-of-experience": "سنوات من الخبرة"
+    },
+    "marquee": {
+      "online-trainers": "مدربون في الهواء الطلق وعبر الإنترنت",
+      "personal-training": "تدريب شخصي",
+      "live-classes": "حصص مباشرة",
+      "personal-trainers": "مدربون شخصيون"
+    }
   }
 }
