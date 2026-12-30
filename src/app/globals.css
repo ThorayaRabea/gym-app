@@ -226,14 +226,6 @@
   --border: var(--border-muted);
   --input: var(--border-default);
   --ring: var(--ring-default);
-  --sidebar: var(--bg-subtle);
-  --sidebar-foreground: var(--text-plain);
-  --sidebar-primary: var(--bg-primary);
-  --sidebar-primary-foreground: var(--color-ink-50);
-  --sidebar-accent: var(--bg-primary-fade);
-  --sidebar-accent-foreground: var(--text-primary);
-  --sidebar-border: var(--border-muted);
-  --sidebar-ring: var(--ring-default);
   --radius: 18px;
 
   /* Typography */
@@ -515,14 +507,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
   --color-bg-dim-faint: var(--bg-dim-faint);
   --font-baloo: var(--font-baloo-thambi);
   --font-english: var(--font-baloo-thambi);
