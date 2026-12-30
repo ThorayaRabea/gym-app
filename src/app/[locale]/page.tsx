@@ -1,7 +1,7 @@
 import Hero from "@/features/home/components/hero";
 import Image from "next/image";
 import { IMAGES } from "@/shared/constants/image";
-import Stripe from "@/features/home/components/scrolling-ticker";
+import ScrollingTicker from "@/features/home/components/scrolling-ticker";
 
 export default async function HomePage() {
   return (
@@ -18,7 +18,7 @@ export default async function HomePage() {
         <div className="bg-bg-subtle/60 backdrop-blur-glass-strong absolute inset-0" />
       </div>
       <Hero />
-      <Stripe />
+      <ScrollingTicker />
       <div className="h-[3365px]"></div>
     </main>
   );

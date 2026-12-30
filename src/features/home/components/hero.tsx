@@ -23,7 +23,13 @@ const stats = [
 function ArrowButton() {
   return (
     <span className="bg-bg-primary absolute -inset-e-5 top-1/2 hidden size-9 -translate-y-1/2 place-items-center rounded-full border-2 border-white sm:grid">
-      <Image src={ICONS.arrow} alt="arrow icon" width={15} height={15} />
+      <Image
+        className="rtl:-rotate-90"
+        src={ICONS.arrow}
+        alt="arrow icon"
+        width={15}
+        height={15}
+      />
     </span>
   );
 }
@@ -69,14 +75,14 @@ export default function Hero() {
               className="relative py-6 font-semibold"
               after={<ArrowButton />}
             >
-              Get Started
+              {t("start")}
             </Button>
             <Button
               variant="outline"
               className="relative py-6 font-semibold"
               after={<ArrowButton />}
             >
-              Explore More
+              {t("explore")}
             </Button>
           </div>
         </div>
