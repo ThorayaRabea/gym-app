@@ -8,13 +8,11 @@
   --color-orange: #ff4100;
   --color-orange-login: #ff6a00;
   --color-ink-50: #f3f3f4;
-  --color-ink-100: #e6e6e7;
   --color-ink-150: #d9d9d9;
   --color-ink-170: #d3d3d3;
   --color-ink-570: #6d6d6d;
-  --color-ink-770: #3a3a3a;
+  --color-ink-770: #3a3a3a; /* use this color for #282828 too */
   --color-ink-820: #2d2d2d;
-  --color-ink-840: #282828;
   --color-ink-860: #242424;
   --color-ink-900: #1a1a1a;
   --color-slate-710: #3f4553;
@@ -35,26 +33,23 @@
   --color-yellow-50: #fefce8;
   --color-yellow-100: #fef9c3;
   --color-yellow-400: #facc15;
-  --color-yellow-700: #a16207;
   --color-yellow-800: #854d0e;
 
-  --blur-glass: 58.2px;
-  --blur-glass-strong: 86px;
-}
-@utility blur-glass {
-  backdrop-filter: blur(var(--blur-glass));
-  -webkit-backdrop-filter: blur(var(--blur-glass));
-}
+  --blur-glass: 29px;
+  --blur-glass-strong: 43px;
 
-@utility blur-glass-strong {
-  backdrop-filter: blur(var(--blur-glass-strong));
-  -webkit-backdrop-filter: blur(var(--blur-glass-strong));
+  /* Shadows */
+  --shadow-card: 0px 4px 79.8px 47px rgb(0 0 0 / 25%);
+  --shadow-orange-glow: 0px 0px 63.92px 0px #ff4100;
+  --shadow-soft: 0px 0px 10px 0px rgb(0 0 0 / 25%);
+  --shadow-orange-soft: 0px 0px 10px 0px rgb(255 65 0 / 25%);
+  --shadow-chat: 0px 4px 217.4px 0px #000000;
 }
 
 /* Motion: the marquee on the orange band. */
 @theme {
-  --animate-marquee-ltr: marquee-ltr 25s linear infinite;
-  --animate-marquee-rtl: marquee-rtl 25s linear infinite;
+  --animate-marquee-ltr: marquee-ltr 75s linear infinite;
+  --animate-marquee-rtl: marquee-rtl 75s linear infinite;
 
   @keyframes marquee-ltr {
     from {
@@ -67,10 +62,10 @@
 
   @keyframes marquee-rtl {
     from {
-      transform: translateX(50%);
+      transform: translateX(0);
     }
     to {
-      transform: translateX(0);
+      transform: translateX(50%);
     }
   }
 }
@@ -146,10 +141,7 @@
   --bg-danger-faint: var(--color-red-100);
   --bg-danger-fade: var(--color-red-50);
   --text-plain: var(--color-ink-860);
-  --text-heading: var(--color-ink-860);
-  --text-default: var(--color-ink-860);
-  --text-soft: var(--color-ink-860);
-  --text-muted: var(--color-ink-860);
+  --text-muted: var(--color-ink-570);
   --text-inverse: var(--color-ink-50);
   --text-primary: var(--color-orange);
   --text-primary-faint: color-mix(
@@ -161,7 +153,6 @@
   --text-info: var(--color-blue-600);
   --text-info-faint: var(--color-blue-100);
   --text-info-fade: var(--color-blue-50);
-  --text-secondary: var(--color-ink-860);
   --text-secondary-faint: var(--color-ink-860);
   --text-secondary-fade: var(--color-ink-170);
   --text-success: var(--color-emerald-700);
@@ -176,7 +167,7 @@
   --border-plain: var(--color-ink-860);
   --border-subtle: var(--color-ink-50);
   --border-muted: var(--color-ink-150);
-  --border-soft: var(--color-ink-170);
+  --border-soft: var(--color-ink-150);
   --border-default: var(--color-ink-150);
   --border-image: var(--color-slate-710);
   --border-inverse: var(--color-white);
@@ -194,7 +185,7 @@
   --border-info: var(--color-blue-600);
   --border-info-faint: var(--color-blue-100);
   --border-info-fade: var(--color-blue-50);
-  --border-secondary: var(--color-ink-860);
+  --border-secondary: var(--color-ink-820);
   --border-secondary-faint: var(--color-ink-170);
   --border-secondary-fade: var(--color-ink-50);
   --border-success: var(--color-emerald-500);
@@ -228,7 +219,7 @@
   --secondary: var(--bg-secondary);
   --secondary-foreground: var(--text-plain);
   --muted: var(--bg-muted);
-  --muted-foreground: var(--text-soft);
+  --muted-foreground: var(--text-plain);
   --accent: var(--bg-primary-fade);
   --accent-foreground: var(--text-primary);
   --destructive: var(--bg-danger);
@@ -245,12 +236,6 @@
   --sidebar-accent-foreground: var(--text-primary);
   --sidebar-border: var(--border-muted);
   --sidebar-ring: var(--ring-default);
-  --shadow-subtle-sm: 0 2px 5px rgb(0 0 0 / 7%);
-  --shadow-subtle: 0 4px 10px rgb(0 0 0 / 7%);
-  --shadow-subtle-lg: 0 4px 18px rgb(0 0 0 / 7%);
-  --shadow-soft-sm: 0 2px 5px rgb(0 0 0 / 10%);
-  --shadow-soft: 0 4px 10px rgb(0 0 0 / 10%);
-  --shadow-soft-lg: 0 4px 18px rgb(0 0 0 / 10%);
   --radius: 18px;
 }
 
@@ -303,9 +288,6 @@
   --bg-danger-faint: color-mix(in srgb, var(--color-red-500) 25%, transparent);
   --bg-danger-fade: color-mix(in srgb, var(--color-red-500) 12%, transparent);
   --text-plain: var(--color-ink-50);
-  --text-heading: var(--color-ink-50);
-  --text-default: var(--color-ink-50);
-  --text-soft: var(--color-ink-50);
   --text-muted: var(--color-ink-170);
   --text-inverse: var(--color-ink-860);
   --text-primary: var(--color-orange);
@@ -318,7 +300,6 @@
   --text-info: var(--color-blue-500);
   --text-info-faint: color-mix(in srgb, var(--color-blue-500) 25%, transparent);
   --text-info-fade: color-mix(in srgb, var(--color-blue-500) 12%, transparent);
-  --text-secondary: var(--color-ink-50);
   --text-secondary-faint: var(--color-ink-170);
   --text-secondary-fade: var(--color-ink-570);
   --text-success: var(--color-emerald-500);
@@ -353,7 +334,7 @@
   --border-plain: var(--color-ink-50);
   --border-subtle: var(--color-ink-860);
   --border-muted: var(--color-ink-820);
-  --border-soft: var(--color-ink-840);
+  --border-soft: var(--color-ink-150);
   --border-default: var(--color-ink-570);
   --border-image: var(--color-slate-710);
   --border-inverse: var(--color-ink-860);
@@ -456,10 +437,7 @@
   --color-bg-danger-faint: var(--bg-danger-faint);
   --color-bg-danger-fade: var(--bg-danger-fade);
   --color-text-plain: var(--text-plain);
-  --color-text-heading: var(--text-heading);
   --color-text-muted: var(--text-muted);
-  --color-text-soft: var(--text-soft);
-  --color-text-default: var(--text-default);
   --color-text-inverse: var(--text-inverse);
   --color-text-primary: var(--text-primary);
   --color-text-primary-faint: var(--text-primary-faint);
@@ -467,7 +445,6 @@
   --color-text-info: var(--text-info);
   --color-text-info-faint: var(--text-info-faint);
   --color-text-info-fade: var(--text-info-fade);
-  --color-text-secondary: var(--text-secondary);
   --color-text-secondary-faint: var(--text-secondary-faint);
   --color-text-secondary-fade: var(--text-secondary-fade);
   --color-text-success: var(--text-success);
@@ -568,7 +545,7 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-body), Arial, Helvetica, sans-serif;
+    font-family: var(--font-body), sans-serif;
   }
 }
 
