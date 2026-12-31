@@ -1,7 +1,6 @@
 {
-  "welcome": "ً مرحبا",
-  "language": "اللغة",
-  "theme": {
+  "Home": { "welcome": "مرحباً" },
+  "Theme": {
     "label": "المظهر",
     "light": "فاتح",
     "dark": "داكن",

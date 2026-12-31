@@ -1,7 +1,6 @@
 {
-  "welcome": "Welcome",
-  "language": "Language",
-  "theme": {
+  "Home": { "welcome": "Welcome" },
+  "Theme": {
     "label": "Theme",
     "light": "Light",
     "dark": "Dark",

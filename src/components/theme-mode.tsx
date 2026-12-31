@@ -8,7 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 const icons = { light: Sun, system: Monitor, dark: Moon } as const;
 
 export function ThemeMode() {
-  const t = useTranslations("theme");
+  const t = useTranslations("Theme");
   const { theme, setTheme } = useTheme();
 
   return (
