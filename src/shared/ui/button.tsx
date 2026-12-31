@@ -22,11 +22,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-bg-primary text-text-inverse dark:text-text-soft hover:bg-bg-primary/80",
+          "bg-bg-primary text-text-inverse dark:text-text-plain hover:bg-bg-primary/80",
         outline:
           "border-border border-border-primary text-text-primary bg-transparent hover:bg-bg-primary/20 aria-expanded:bg-transparent aria-expanded:text-text-primary",
         secondary:
-          "bg-bg-secondary border-border-plain text-text-secondary hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-bg-secondary aria-expanded:text-text-secondary",
+          "bg-bg-secondary border-border-plain text-text-plain hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-bg-secondary aria-expanded:text-text-plain",
         ghost:
           "bg-bg-plain hover:bg-bg-muted hover:text-text-plain aria-expanded:bg-bg-muted aria-expanded:text-text-plain dark:hover:bg-bg-muted/50",
         destructive:
