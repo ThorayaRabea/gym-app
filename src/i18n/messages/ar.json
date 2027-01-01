@@ -7,7 +7,7 @@
     "forget-password": "نسيت كلمة السر"
   },
   "pages": {
-    "Home": "الصفحة الرئيسية",
+    "home": "الصفحة الرئيسية",
     "about": "من نحن",
     "classes": "الحصص",
     "healthy": "الصحة"
@@ -49,5 +49,22 @@
     "weekends": "السبت - الأحد : 08:00 ص - 09:00 م",
     "location": "موقعنا",
     "address": "2715 Ash Dr. San Jose, South Dakota 83475"
+  },
+  "hero": {
+    "title": "جسمك قادر على <highlight>تحمل أي شيء</highlight> تقريبًا",
+    "lead-paragraph": "عقلك هو الذي يحتاج إلى الاقتناع. تجاوز حدودك، وحافظ على التزامك، وشاهد جسدك يتحول إلى مصدر للقوة والصلابة. ابدأ رحلتك اليوم واكتشف ما أنت قادر عليه حقًا!",
+    "start": "ابدأ الآن",
+    "explore": "اكتشف المزيد",
+    "stats": {
+      "active-members": "أعضاء نشطون",
+      "certified-trainers": "مدربون معتمدون",
+      "years-of-experience": "سنوات من الخبرة"
+    },
+    "marquee": {
+      "online-trainers": "مدربون في الهواء الطلق وعبر الإنترنت",
+      "personal-training": "تدريب شخصي",
+      "live-classes": "حصص مباشرة",
+      "personal-trainers": "مدربون شخصيون"
+    }
   }
 }
