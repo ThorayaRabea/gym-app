@@ -4,6 +4,7 @@ import { Button } from "@/shared/ui/button";
 import Image from "next/image";
 import { IMAGES } from "@/shared/constants/image";
 import { ICONS } from "@/shared/constants/icon";
+import Link from "next/link";
 
 const stats = [
   {
@@ -38,7 +39,7 @@ export default function Hero() {
   const t = useTranslations("hero");
   return (
     <section className="container pt-26">
-      <div className="flex flex-col gap-4 sm:flex-row sm:gap-8 lg:gap-16 xl:gap-29.25">
+      <div className="flex flex-col justify-between sm:flex-row sm:gap-8 lg:gap-16 xl:gap-29.25">
         <div className="flex min-w-0 flex-col gap-4 sm:flex-[0_1_42.5rem] sm:gap-16 sm:pt-17 sm:pb-12">
           <div className="flex flex-col gap-2 sm:gap-6">
             <h1 className="text-text-plain wrap max-w-53 text-2xl font-bold uppercase sm:max-w-170 sm:text-[clamp(1.5rem,5vw,4rem)]">
@@ -73,6 +74,8 @@ export default function Hero() {
           <div className="flex flex-wrap justify-between gap-4 sm:justify-normal sm:gap-8 xl:gap-17">
             <Button
               className="relative py-6 font-semibold"
+              render={<Link href="/login" />}
+              nativeButton={false}
               after={<ArrowButton />}
             >
               {t("start")}
@@ -80,6 +83,8 @@ export default function Hero() {
             <Button
               variant="outline"
               className="relative py-6 font-semibold"
+              render={<Link href="/classes" />}
+              nativeButton={false}
               after={<ArrowButton />}
             >
               {t("explore")}
@@ -93,7 +98,7 @@ export default function Hero() {
             alt="fit man"
             width={467}
             height={719}
-            className="h-auto sm:w-full"
+            className="h-auto sm:w-full rtl:-scale-x-100"
           />
         </div>
       </div>

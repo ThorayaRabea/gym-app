@@ -7,7 +7,7 @@
     "forget-password": "Forget Password"
   },
   "pages": {
-    "Home": "Home",
+    "home": "Home",
     "about": "About",
     "classes": "Classes",
     "healthy": "Healthy"
