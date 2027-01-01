@@ -1,9 +1,53 @@
 {
-  "Home": { "welcome": "Welcome" },
-  "Theme": {
+  "welcome": "Welcome",
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "account": "Account",
+    "forget-password": "Forget Password"
+  },
+  "pages": {
+    "Home": "Home",
+    "about": "About",
+    "classes": "Classes",
+    "healthy": "Healthy"
+  },
+  "language": "Language",
+  "theme": {
     "label": "Theme",
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "navbar": {
+    "primaryNavigation": "Primary navigation",
+    "mobileNavigation": "Mobile navigation",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "logoAlt": "Super Fitness logo",
+    "logoAriaLabel": "Super Fitness Home",
+    "userProfile": "User profile",
+    "login": "Login",
+    "signUp": "Sign Up",
+    "preferences": "Language and theme",
+    "links": {
+      "home": "Home",
+      "about": "About",
+      "classes": "Classes",
+      "healthy": "Healthy"
+    }
+  },
+  "footer": {
+    "logoAlt": "Super Fitness logo",
+    "logoAriaLabel": "Super Fitness Home",
+    "tagline": "Push harder, go further. Your fitness journey starts today!",
+    "contactUs": "Contact Us",
+    "phone": "+91 123 456 789",
+    "email": "info@gmail.com",
+    "gymTiming": "Our Gym Timing",
+    "weekdays": "Mon - Fri : 08:00 AM - 10:00 PM",
+    "weekends": "Sat - Sun : 08:00 AM - 09:00 PM",
+    "location": "Our Location",
+    "address": "2715 Ash Dr. San Jose, South Dakota 83475"
   }
 }

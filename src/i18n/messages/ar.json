@@ -1,9 +1,53 @@
 {
-  "Home": { "welcome": "مرحباً" },
-  "Theme": {
+  "welcome": "ً مرحبا",
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "تسجيل حساب جديد",
+    "account": "الحساب",
+    "forget-password": "نسيت كلمة السر"
+  },
+  "pages": {
+    "Home": "الصفحة الرئيسية",
+    "about": "من نحن",
+    "classes": "الحصص",
+    "healthy": "الصحة"
+  },
+  "language": "اللغة",
+  "theme": {
     "label": "المظهر",
     "light": "فاتح",
     "dark": "داكن",
     "system": "النظام"
+  },
+  "navbar": {
+    "primaryNavigation": "التنقل الرئيسي",
+    "mobileNavigation": "تنقل الجوال",
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
+    "logoAlt": "شعار سوبر فيتنس",
+    "logoAriaLabel": "الصفحة الرئيسية لسوبر فيتنس",
+    "userProfile": "ملف المستخدم",
+    "login": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "preferences": "اللغة والمظهر",
+    "links": {
+      "home": "الرئيسية",
+      "about": "من نحن",
+      "classes": "الحصص",
+      "healthy": "الصحة"
+    }
+  },
+  "footer": {
+    "logoAlt": "شعار سوبر فيتنس",
+    "logoAriaLabel": "الصفحة الرئيسية لسوبر فيتنس",
+    "tagline": "ادفع نفسك بقوة أكبر، واصل التقدم. رحلتك نحو اللياقة تبدأ اليوم!",
+    "contactUs": "تواصل معنا",
+    "phone": "+91 123 456 789",
+    "email": "info@gmail.com",
+    "gymTiming": "مواعيد النادي",
+    "weekdays": "الإثنين - الجمعة : 08:00 ص - 10:00 م",
+    "weekends": "السبت - الأحد : 08:00 ص - 09:00 م",
+    "location": "موقعنا",
+    "address": "2715 Ash Dr. San Jose, South Dakota 83475"
   }
 }
