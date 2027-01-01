@@ -1,6 +1,22 @@
 {
-  "Home": { "welcome": "Welcome" },
-  "Theme": {
+  "welcome": "Welcome",
+  "auth": {
+    "auth-background": "Super Fitness background",
+    "logoAlt": "Super Fitness logo",
+    "heroImageAlt": "Illustration of a man sitting on a workout bench",
+    "login": "Login",
+    "register": "Register",
+    "account": "Account",
+    "forget-password": "Forget Password"
+  },
+  "pages": {
+    "Home": "Home",
+    "about": "About",
+    "classes": "Classes",
+    "healthy": "Healthy"
+  },
+  "language": "Language",
+  "theme": {
     "label": "Theme",
     "light": "Light",
     "dark": "Dark",
