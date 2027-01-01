@@ -19,7 +19,6 @@ export default async function HomePage() {
       </div>
       <Hero />
       <ScrollingTicker />
-      <div className="h-[3365px]"></div>
     </main>
   );
 }
