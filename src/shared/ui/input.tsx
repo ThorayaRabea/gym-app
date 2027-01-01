@@ -6,13 +6,8 @@ import { cn } from "cn";
 import { ICONS, type IconSrc } from "@/shared/constants/icon";
 import Icon from "./icon";
 import { Field, FieldError, FieldLabel } from "@/shared/ui/field";
-import {
-  OtpInput,
-  type OtpInputProps,
-  type OtpInputRef,
-} from "@/shared/ui/otp-input";
 
-type InputType = "text" | "email" | "number" | "password" | "otp";
+type InputType = "text" | "email" | "number" | "password";
 
 type BaseInputProps = Omit<InputPrimitive.Props, "type" | "children"> & {
   label?: string;
@@ -22,25 +17,13 @@ type BaseInputProps = Omit<InputPrimitive.Props, "type" | "children"> & {
   required?: boolean;
 };
 
-type StandardInputProps = Omit<BaseInputProps, "ref"> & {
-  type?: Exclude<InputType, "otp">;
+type InputProps = Omit<BaseInputProps, "ref"> & {
+  type?: InputType;
   icon?: IconSrc;
   ref?: React.Ref<HTMLInputElement>;
 };
 
-type InputProps = StandardInputProps | OtpInputProps;
-
-function Input(props: OtpInputProps): React.JSX.Element;
-function Input(props: StandardInputProps): React.JSX.Element;
-function Input(props: InputProps): React.JSX.Element {
-  if (props.type === "otp") {
-    return <OtpInput {...props} />;
-  }
-
-  return <StandardInput {...props} />;
-}
-
-function StandardInput({
+function Input({
   className,
   type = "text",
   label,
@@ -53,7 +36,7 @@ function StandardInput({
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedBy,
   ...props
-}: StandardInputProps) {
+}: InputProps) {
   const generatedId = React.useId();
   const inputId = id ?? generatedId;
   const errorId = error ? `${inputId}-error` : undefined;
@@ -120,4 +103,3 @@ function StandardInput({
 }
 
 export { Input };
-export type { InputProps, InputType, OtpInputRef };
