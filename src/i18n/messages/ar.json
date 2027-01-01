@@ -1,5 +1,20 @@
 {
   "welcome": "ً مرحبا",
+  "auth": {
+    "auth-background": "خلفية Super Fitness",
+    "logoAlt": "شعار Super Fitness",
+    "heroImageAlt": "رسم لرجل جالس على جهاز تمرين",
+    "login": "تسجيل الدخول",
+    "register": "تسجيل حساب جديد",
+    "account": "الحساب",
+    "forget-password": "نسيت كلمة السر"
+  },
+  "pages": {
+    "Home": "الصفحة الرئيسية",
+    "about": "من نحن",
+    "classes": "الحصص",
+    "healthy": "الصحة"
+  },
   "language": "اللغة",
   "theme": {
     "label": "المظهر",

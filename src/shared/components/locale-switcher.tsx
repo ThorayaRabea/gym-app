@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui/button";
 
 export function LocaleSwitcher() {
   const locale = useLocale();
