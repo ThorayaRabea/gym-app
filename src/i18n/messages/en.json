@@ -1,6 +1,13 @@
 {
   "welcome": "Welcome",
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "account": "Account",
+    "forget-password": "Forget Password"
+  },
   "pages": {
+    "Home": "Home",
     "about": "About",
     "classes": "Classes",
     "healthy": "Healthy"
