@@ -6,20 +6,7 @@ import { IMAGES } from "@/shared/constants/image";
 import { ICONS } from "@/shared/constants/icon";
 import Link from "next/link";
 
-const stats = [
-  {
-    number: "1200+",
-    label: "stats.active-members",
-  },
-  {
-    number: "12+",
-    label: "stats.certified-trainers",
-  },
-  {
-    number: "1200+",
-    label: "stats.years-of-experience",
-  },
-] as const;
+import { STATS } from "../lib/constants/hero-stats.constant";
 
 function ArrowButton() {
   return (
@@ -58,7 +45,7 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-8">
-            {stats.map((stat) => (
+            {STATS.map((stat) => (
               <div
                 key={stat.label}
                 className="flex min-h-17.5 w-46.5 flex-col gap-1"

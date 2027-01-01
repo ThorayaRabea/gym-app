@@ -1,16 +1,11 @@
 import { ICONS } from "@/shared/constants/icon";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { FEATURES } from "../lib/constants/scrolling-ticker.constant";
 
-const features = [
-  "online-trainers",
-  "personal-training",
-  "live-classes",
-  "personal-trainers",
-] as const;
 // Three cycles make each list wider than a 2560px viewport in both locales.
 const repeats = 3;
-const items = Array.from({ length: repeats }, () => features).flat();
+const items = Array.from({ length: repeats }, () => FEATURES).flat();
 
 export default function ScrollingTicker() {
   const t = useTranslations("hero.marquee");
@@ -28,7 +23,7 @@ export default function ScrollingTicker() {
               <li
                 key={`${copy}-${feature}-${index}`}
                 aria-hidden={
-                  copy === 0 && index >= features.length ? true : undefined
+                  copy === 0 && index >= FEATURES.length ? true : undefined
                 }
                 className="flex items-center gap-4 text-2xl leading-9 font-bold whitespace-nowrap uppercase"
               >
