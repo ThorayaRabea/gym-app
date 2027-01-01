@@ -18,5 +18,11 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+
+  "ServerError": {
+    "errorTitle": "Something went wrong!",
+    "errorDescription": "We apologize for the inconvenience. An unexpected error occurred while loading the page. Please try again.",
+    "retry": "Try Again"
   }
 }

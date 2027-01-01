@@ -1,5 +1,5 @@
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { notFound } from "next/navigation";
+import NotFound from "./not-found";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { LocaleSwitcher } from "@/shared/components/locale-switcher";
@@ -21,7 +21,7 @@ export default async function RootLayout({
   params,
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
+  if (!hasLocale(routing.locales, locale)) NotFound();
 
   return (
     <html
