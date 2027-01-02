@@ -1,6 +1,6 @@
-
 ---
-applyTo: "**/*"
+trigger: model_decision
+description: Where files and folders go: features/shared structure, lib conventions, assets, i18n, app directory
 ---
 
 # Folder Structure Guidelines
@@ -18,33 +18,33 @@ project-root/
 │       └── fonts/
 │
 ├── src/
-│   ├── auth.ts
-│   ├── proxy.ts
-│   ├── route.ts
-│   │
-│   ├── assets/
-│   │   ├── icons/
-│   │   ├── images/
-│   │   └── fonts/
-│   │
-│   ├── i18n/
-│   │   ├── messages/
-│   │   │   ├── en.json
-│   │   │   └── ar.json
-│   │   ├── request.ts
-│   │   ├── routing.ts
-│   │   └── navigation.ts
-│   │
-│   ├── features/
-│   │   └── <feature-name>/
-│   │
-│   ├── shared/
-│   │
-│   └── app/
-│
-└── .github/
-    ├── copilot-instructions.md
-    └── instructions/
+    ├── auth.ts
+    ├── proxy.ts
+    ├── route.ts
+    │
+    ├── assets/
+    │   ├── icons/
+    │   ├── images/
+    │   └── fonts/
+    │
+    ├── i18n/
+    │   ├── messages/
+    │   │   ├── en.json
+    │   │   └── ar.json
+    │   ├── request.ts
+    │   ├── routing.ts
+    │   └── navigation.ts
+    │
+    ├── providers/
+    │   └── next-auth.provider.tsx
+    │
+    ├── features/
+    │   └── <feature-name>/
+    │
+   ├── shared/
+    │
+    └── app/
+
 ```
 
 ## 2. Public Directory
@@ -104,8 +104,6 @@ i18n/
 
 - `messages`: Contains translation JSON files for each supported language.
 - `request.ts`: Handles locale configuration and translation loading for requests.
-- `routing.ts`: Defines locale-aware routing configuration.
-- `navigation.ts`: Provides navigation utilities integrated with internationalized routing.
 
 Keep translation resources organized by language.
 
@@ -126,6 +124,7 @@ features/
     ├── context/
     ├── skeletons/
     ├── hooks/
+    ├── actions/          # auth feature only
     │
     └── lib/
         ├── constants/
@@ -134,25 +133,14 @@ features/
         ├── utils/
         ├── services/
         ├── apis/
-        └── actions/
+        └── actions/      # all features except auth
 ```
 
 ### Folder Responsibilities
 
 - `routes`: Contains route components related to the feature.
-- `components`: Contains feature-specific UI components.
-- `layout`: Contains layout components related to the feature.
 - `context`: Contains feature-specific context and store providers.
-- `skeletons`: Contains loading skeleton components.
-- `hooks`: Contains custom hooks related to the feature.
 - `lib`: Contains reusable logic and supporting modules specific to the feature.
-
-### Feature Isolation
-
-- Keep feature-specific code inside its feature directory.
-- Do not place feature-specific components inside `shared`.
-- Avoid importing internal implementation details from other features.
-- Move code to `shared` only when it is genuinely reusable across features.
 
 ## 6. Shared Directory
 
@@ -183,11 +171,7 @@ shared/
 ### Folder Responsibilities
 
 - `routes`: Contains routes that are not related to a specific feature.
-- `components`: Contains globally reusable components.
-- `layout`: Contains global layout components.
 - `context`: Contains global context and store providers.
-- `skeletons`: Contains globally reusable skeleton components.
-- `ui`: Contains design system UI components.
 - `hooks`: Contains global custom hooks.
 - `lib`: Contains globally reusable utilities and services.
 
@@ -210,23 +194,14 @@ constants/
 
 Contains constants related to the corresponding scope.
 
-### Schemas
-
-```text
-schemas/
-└── <scope-name>.schema.ts
-```
-
-Contains validation schemas.
-
 ### Types
 
 ```text
 types/
-└── <scope-name>.d.ts
+└── <scope-name>.types.ts
 ```
 
-Contains TypeScript type declarations and definitions.
+Contains TypeScript type definitions. Use `.d.ts` files only for module augmentations (such as `next-auth.d.ts`) and shared API envelope declarations (`src/shared/lib/types/api.d.ts`).
 
 ### Utils
 
@@ -246,27 +221,16 @@ services/
 
 Contains business-related services.
 
-### APIs
+### API Options & Client Queries
 
 ```text
 apis/
-├── <scope-name>.api.ts
 ├── <scope-name>.option.ts
-└── <scope-name>.key.ts
+└── <scope-name>-query.ts
 ```
 
-- `.api.ts`: API definitions.
 - `.option.ts`: API query and mutation options.
-- `.key.ts`: Query key definitions.
-
-### Actions
-
-```text
-actions/
-└── <scope-name>.action.ts
-```
-
-Contains server actions.
+- `-query.ts`: Client-side query helpers using native `fetch()` against same-origin Route Handlers (`app/api/...`).
 
 ## 8. Context and Store Organization
 
@@ -293,8 +257,8 @@ Correct:
 
 ```text
 user-profile/
-product-details/
-shopping-cart/
+workout-details/
+meal-plans/
 ```
 
 Incorrect:
@@ -311,58 +275,20 @@ user_profile/
 - Do not create unnecessary directories.
 - Do not move files between architectural layers without a valid reason.
 - Keep feature-specific and globally shared code separated.
-- Preserve Next.js reserved file and directory conventions.
 - When a new file does not fit the documented structure, explain the reason before introducing a new directory.
-
-
 
 ## 11. Next.js App Directory
 
-The `src/app` directory is responsible for the application's routing and route rendering.
-
-### API Routes
+### Localized Route Segments
 
 ```text
 app/
-└── api/
-    ├── <api-name>/
-    │   └── route.ts
-    │
-    └── auth/
-        └── [...nextauth]/
-            └── route.ts
-```
-
-- Each API endpoint must have its own directory.
-- Use `route.ts` for Next.js Route Handlers.
-- Keep authentication handlers inside the designated auth API route.
-
-### Route Segments
-
-Each route must have its own directory.
-
-```text
-app/
-└── <route-name>/
-    ├── forbidden.tsx
-    ├── unauthorized.tsx
-    ├── not-found.tsx
-    ├── error.tsx
-    ├── loading.tsx
-    ├── layout.tsx
-    └── page.tsx
-```
-
-Optional files must only be created when needed.
-
-### Nested Routes
-
-```text
-app/
-└── <route-name>/
-    ├── page.tsx
-    └── <nested-route>/
-        └── page.tsx
+└── [locale]/
+    └── <route-name>/
+        ├── forbidden.tsx
+        ├── unauthorized.tsx
+        └── <nested-route>/
+            └── page.tsx
 ```
 
 Nested routes must follow the Next.js App Router directory structure.
@@ -371,42 +297,58 @@ Nested routes must follow the Next.js App Router directory structure.
 
 ```text
 app/
-├── layout.tsx
-├── page.tsx
-├── error.tsx
-├── loading.tsx
-├── global-error.tsx
-├── not-found.tsx
 ├── unauthorized.tsx
 └── forbidden.tsx
 ```
 
 ### File Responsibilities
 
-- `layout.tsx`: Persistent UI shared across route segments.
-- `page.tsx`: Required to render a route's content.
-- `error.tsx`: Handles unexpected errors within its route segment.
-- `loading.tsx`: Displays loading UI while a route segment loads.
-- `global-error.tsx`: Handles errors at the root application level.
-- `not-found.tsx`: Displays a not-found page.
 - `unauthorized.tsx`: Displays authentication-related access errors.
 - `forbidden.tsx`: Displays authorization-related access errors.
 
 ### Important
 
-- Follow Next.js App Router conventions.
 - Do not create custom routing systems inside `app`.
-- Keep API handlers inside `app/api`.
-- Use the appropriate special files for their intended purposes.
 - Do not create optional route files unless required.
 
+## 12. Icons & Images
 
+### Icons
 
+- Export icons from Figma as SVG and save them in `public/assets/icons/`, named in kebab-case (for example `dumbbell.svg`).
+- Keep one mapper file, `src/shared/lib/constants/icon.constant.ts`, that maps each icon name to its public path. Files in `public/` are referenced by URL path, not imported.
+- Components get icons through the mapper, never through hard-coded path strings.
+- When adding an icon, add the file and its mapper entry together.
+- An SVG rendered through `next/image` does not follow `currentColor` or Tailwind text colors. Export each icon with its final colors. If an icon needs a dark-mode variant, add a separate file and a separate mapper entry.
+
+```ts
+// src/shared/lib/constants/icon.constant.ts
+export const ICONS = {
+  dumbbell: "/assets/icons/dumbbell.svg",
+  flame: "/assets/icons/flame.svg",
+} as const;
+```
+
+```tsx
+import Image from "next/image";
+
+import { ICONS } from "@/shared/lib/constants/icon.constant";
+
+<Image src={ICONS.dumbbell} alt="" width={24} height={24} />;
+```
+
+Use an empty `alt` for decorative icons and a meaningful `alt` when the icon carries meaning.
+
+### Images
+
+- Download images from Figma into `public/assets/images/`.
+- Render them with `next/image` using the public path (for example `/assets/images/hero.png`). See `nextjs.md` and `responsive-layout.md`.
 
 ## Type Definitions Rules
 
 - Always separate type definitions from implementation code.
-- Store type definitions in dedicated `.d.ts` files inside the appropriate `types/` directory.
+- Store domain and form type definitions in dedicated `.types.ts` files inside the appropriate `types/` directory.
+- Reserve `.d.ts` files for module augmentations (such as `next-auth.d.ts`) and shared API envelope declarations (`src/shared/lib/types/api.d.ts`).
 - Never define reusable interfaces or types directly inside components, hooks, services, or actions.
 - Import types from their dedicated type files wherever they are needed.
 - Use descriptive file names based on the related feature or domain.
@@ -418,35 +360,33 @@ Correct:
 
 ```text
 features/
-└── products/
+└── workouts/
     ├── components/
-    │   └── product-card.tsx
+    │   └── workout-card.tsx
     └── lib/
         └── types/
-            └── product.d.ts
+            └── workout.types.ts
 ```
 
 ```ts
-// product.d.ts
-export interface IProduct {
+// workout.types.ts
+export interface IWorkout {
   id: string;
   name: string;
-  price: number;
+  activityLevel: string;
 }
 ```
 
 ```tsx
-// product-card.tsx
-import type { IProduct } from "../lib/types/product";
+// workout-card.tsx
+import type { IWorkout } from "../lib/types/workout.types";
 
-interface ProductCardProps {
-  product: IProduct;
+interface WorkoutCardProps {
+  workout: IWorkout;
 }
 
-export default function ProductCard({
-  product,
-}: ProductCardProps) {
-  return <div>{product.name}</div>;
+export function WorkoutCard({ workout }: WorkoutCardProps) {
+  return <div>{workout.name}</div>;
 }
 ```
 
@@ -454,7 +394,7 @@ Incorrect:
 
 ```tsx
 // Defining reusable domain types inside implementation files
-export interface IProduct {
+export interface IWorkout {
   id: string;
   name: string;
   price: number;
@@ -464,7 +404,7 @@ export interface IProduct {
 ### Important
 
 - Use `import type` when importing types only.
-- Keep implementation logic out of `.d.ts` files.
+- Keep implementation logic out of `.types.ts` and `.d.ts` files.
 - Do not duplicate type definitions across different files.
 - Feature-specific types belong in `features/<feature-name>/lib/types/`.
 - Globally shared types belong in `shared/lib/types/`.
