@@ -1,16 +1,16 @@
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import NotFound from "./not-found";
 import { routing } from "@/i18n/routing";
-import "../globals.css";
-import { LocaleSwitcher } from "@/shared/components/locale-switcher";
-import { ThemeProvider } from "@/shared/providers/theme.context";
-import { ThemeMode } from "@/shared/components/theme-mode";
+import Footer from "@/shared/components/footer";
+import Navbar from "@/shared/components/navbar";
 import {
   balooThambi,
-  tajawal,
-  rubik,
   inter,
+  rubik,
+  tajawal,
 } from "@/shared/lib/constants/fonts.constant";
+import { ThemeProvider } from "@/shared/providers/theme.context";
+import "../globals.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -30,14 +30,12 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${balooThambi.variable} ${rubik.variable} ${tajawal.variable} ${inter.variable}`}
     >
-      <body suppressHydrationWarning>
+      <body className="flex min-h-svh flex-col" suppressHydrationWarning>
         <ThemeProvider>
           <NextIntlClientProvider>
-            <header className="flex flex-wrap items-center justify-between">
-              <LocaleSwitcher />
-              <ThemeMode />
-            </header>
-            {children}
+            <Navbar />
+            <main className="min-h-0 flex-1">{children}</main>
+            <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>
